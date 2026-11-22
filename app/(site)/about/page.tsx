@@ -15,10 +15,6 @@ const HERO_FADE_STYLE = {
 export default async function AboutPage() {
   const about = await getAbout();
   const bio = toParagraphs(about.bio);
-  const resumeLabel = about.resumeExternal ? 'View Resume ↗' : 'Download Resume ↓';
-  const resumeLinkProps = about.resumeExternal
-    ? { target: '_blank' as const, rel: 'noreferrer' }
-    : { download: true };
 
   return (
     <article className="pt-[4.25rem] md:pt-[4.5rem]">
@@ -55,15 +51,6 @@ export default async function AboutPage() {
               <p className="mt-3 font-serif text-2xl italic text-brown-soft lg:text-3xl">
                 {about.subtitle}
               </p>
-              {about.resumeHref && (
-                <a
-                  href={about.resumeHref}
-                  {...resumeLinkProps}
-                  className="mt-8 inline-flex w-fit rounded-full border border-brown/70 px-6 py-2.5 text-sm tracking-wide text-brown transition-colors hover:bg-brown hover:text-cream"
-                >
-                  {resumeLabel}
-                </a>
-              )}
             </div>
           </div>
         </Reveal>
@@ -76,15 +63,6 @@ export default async function AboutPage() {
           <p className="mt-2 font-serif text-2xl italic text-brown-soft">
             {about.subtitle}
           </p>
-          {about.resumeHref && (
-            <a
-              href={about.resumeHref}
-              {...resumeLinkProps}
-              className="mt-7 inline-block rounded-full border border-brown px-7 py-3 text-sm tracking-wide text-brown transition-colors hover:bg-brown hover:text-cream"
-            >
-              {resumeLabel}
-            </a>
-          )}
         </Reveal>
       </header>
 

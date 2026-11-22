@@ -7,7 +7,7 @@ import WorkingDraftNote from '@/components/WorkingDraftNote';
 import { ABOUT_AREA_LINKS } from '@/lib/about-area-links';
 import { getAboutArea, toParagraphs } from '@/lib/site';
 
-const WORKING_DRAFT_AREAS = new Set(['conducting', 'composition', 'piano', 'more']);
+const WORKING_DRAFT_AREAS = new Set(['composition', 'piano', 'more']);
 
 export function generateStaticParams() {
   return ABOUT_AREA_LINKS.map((area) => ({ area: area.slug }));
